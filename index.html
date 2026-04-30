@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Manager</title>
+    <script type="module" crossorigin src="/assets/index-5CTC4-V8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CHAvgPmh.css">
+  </head>
+  <body class="overflow-x-hidden">
+    <main>
+      <!-- Navbar -->
+      <nav class="w-full sticky top-0 z-50 bg-white p-2 sm:p-3 shadow-xs">
+        <!-- Container -->
+        <div class="container mx-auto px-2 flex items-center justify-between">
+          <!-- Logo -->
+          <div>
+            <a href="#"
+              ><img
+                src="/assets/logo-Tneb_hCx.svg"
+                alt="logo"
+                class="max-w-37.5 sm:max-w-max"
+            /></a>
+          </div>
+
+          <div class="flex gap-2 items-center">
+            <div
+              class="w-auto flex items-center bg-bg-secondary rounded-base"
+              data-animate="search"
+            >
+              <!-- Search Input -->
+              <div
+                class="w-10 h-10 flex items-center justify-center cursor-pointer"
+                data-action="search"
+              >
+                <img
+                  src="data:image/svg+xml,%3csvg%20width='11'%20height='11'%20viewBox='0%200%2011%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9.68333%2010.5L6.00833%206.825C5.71667%207.05833%205.38125%207.24306%205.00208%207.37917C4.62292%207.51528%204.21944%207.58333%203.79167%207.58333C2.73194%207.58333%201.83507%207.21632%201.10104%206.48229C0.367014%205.74826%200%204.85139%200%203.79167C0%202.73194%200.367014%201.83507%201.10104%201.10104C1.83507%200.367014%202.73194%200%203.79167%200C4.85139%200%205.74826%200.367014%206.48229%201.10104C7.21632%201.83507%207.58333%202.73194%207.58333%203.79167C7.58333%204.21944%207.51528%204.62292%207.37917%205.00208C7.24306%205.38125%207.05833%205.71667%206.825%206.00833L10.5%209.68333L9.68333%2010.5ZM3.79167%206.41667C4.52083%206.41667%205.14062%206.16146%205.65104%205.65104C6.16146%205.14062%206.41667%204.52083%206.41667%203.79167C6.41667%203.0625%206.16146%202.44271%205.65104%201.93229C5.14062%201.42188%204.52083%201.16667%203.79167%201.16667C3.0625%201.16667%202.44271%201.42188%201.93229%201.93229C1.42188%202.44271%201.16667%203.0625%201.16667%203.79167C1.16667%204.52083%201.42188%205.14062%201.93229%205.65104C2.44271%206.16146%203.0625%206.41667%203.79167%206.41667Z'%20fill='%235A6062'/%3e%3c/svg%3e"
+                  alt="Search Icon"
+                  class="scale-150"
+                />
+              </div>
+              <div>
+                <input
+                  type="search"
+                  name="search"
+                  id="search"
+                  placeholder="Search"
+                  class="w-dvw sm:w-auto p-3 sm:p-1 opacity-0 sm:opacity-100 fixed sm:static top-14 bg-bg-secondary sm:bg-none mr-1.5 text-secondary outline-none sm:block"
+                />
+              </div>
+            </div>
+            <!-- Create New Event -->
+            <div>
+              <button
+                class="gradient-bg text-white text-xs sm:text-base py-3 px-4 rounded-base cursor-pointer"
+                data-action="show-card"
+              >
+                Create Event
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Container -->
+      <div class="container mx-auto px-2">
+        <!-- Header -->
+        <header class="mx-auto my-base text-center">
+          <h1>The Curated Canvas</h1>
+          <p class="text-secondary">
+            Orchestrate your next masterpiece with precision timing.
+          </p>
+        </header>
+
+        <!-- Card Form -->
+        <form action="#"
+          class="w-full min-w-75 max-w-180 mx-auto my-8 p-base relative bg-white rounded-base shadow-md"
+          data-action="card-form"
+        >
+          <div
+            class="absolute top-7.5 right-7.5 cursor-pointer"
+            data-action="hide-form"
+          >
+            <img src="data:image/svg+xml,%3csvg%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M1%201L11%2011M1%2011L11%201'%20stroke='%235A6062'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="hide" />
+          </div>
+
+          <div class="flex flex-col flex-wrap sm:flex-row gap-y-6 gap-x-4">
+            <div class="w-full sm:w-[calc(50%-8px)]">
+              <label for="name" class="text-sm font-semibold mb-2 block"
+                >Event Name</label
+              >
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="e.g. Gala Dinner 2026"
+                class="w-full py-2 px-2 sm:py-3 sm:px-4 text-secondary outline-none bg-bg-secondary block rounded-md"
+              />
+            </div>
+            <div class="w-full sm:w-[calc(50%-8px)]">
+              <label for="organization" class="text-sm font-semibold mb-2 block"
+                >Organization</label
+              >
+              <input
+                type="text"
+                name="organization"
+                id="organization"
+                placeholder="e.g. Artisanal Events"
+                class="w-full py-2 px-2 sm:py-3 sm:px-4 text-secondary outline-none bg-bg-secondary block rounded-md"
+              />
+            </div>
+            <div class="w-full grow">
+              <label for="date" class="text-sm font-semibold mb-2 block"
+                >Event Date</label
+              >
+              <input
+                type="date"
+                name="date"
+                id="date"
+                placeholder="dd/mm/yyyy,-:--"
+                class="w-full py-2 px-2 sm:py-3 sm:px-4 text-secondary outline-none bg-bg-secondary block rounded-md"
+              />
+            </div>
+          </div>
+          <button type="submit"
+            class="w-full mt-6 gradient-bg text-white font-bold py-3 px-4 rounded-base cursor-pointer shadow-sm"
+            data-action="add-card"
+          >
+            Add Event
+          </button>
+
+          <!-- Error Message -->
+          <div
+            class="w-full text-white text-sm font-semibold px-3 p-2 mt-1 bg-red-300 rounded-base"
+            data-msg="alert"
+          >
+            Please fill in all fields
+          </div>
+        </form>
+
+        <div>
+          <!-- Container -->
+          <div
+            class="flex justify-between items-end flex-wrap sm:flex-nowrap gap-4 mb-6 text-center sm:text-left"
+            id="container"
+          >
+            <div class="mx-auto">
+              <h2>Active Countdowns</h2>
+              <p class="text-secondary">
+                Real-time status of your upcoming editorial events.
+              </p>
+            </div>
+
+            <!-- Events Filter Buttons -->
+            <ul
+              class="mx-auto bg-bg-secondary grid grid-cols-[65px_115px_90px] p-1.5 text-secondary text-sm rounded-base gap-2"
+            >
+              <li class="py-2 px-6 cursor-pointer active" data-action="all">
+                All
+              </li>
+              <li class="py-2 px-6 cursor-pointer" data-action="upcoming">
+                Upcoming
+              </li>
+              <li class="py-2 px-6 cursor-pointer" data-action="passed">
+                Passed
+              </li>
+            </ul>
+          </div>
+
+          <!-- Events Card Container -->
+          <div
+            class="max-w-275 mx-auto min-h-65 relative grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-8"
+            data-card="container"
+          ></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-base shadow-[0_-4px_4px_#c5c5c521]">
+      <div
+        class="container flex flex-wrap items-center justify-center sm:justify-between text-sm text-center mx-auto py-5 px-10"
+      >
+        <p class="text-sm">
+          &copy; 2024 The Curated Canvas. All rights reserved.
+        </p>
+        <ul class="mt-1 flex justify-center gap-3 text-sm">
+          <li><a href="#" class="hover:text-bg-primary">Privacy Policy</a></li>
+          <li>
+            <a href="#" class="hover:text-bg-primary">Terms of Service</a>
+          </li>
+          <li><a href="#" class="hover:text-bg-primary">Contact Us</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </body>
+</html>
