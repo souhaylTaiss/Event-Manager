@@ -1,4 +1,9 @@
 import "./style.css";
+
+import editIcon from './assets/icons/edit.svg'
+import deleteIcon from './assets/icons/delete.svg'
+import dateIcon from './assets/icons/date.svg'
+
 import {
   animatePageLoad,
   animateOnScroll,
@@ -35,8 +40,8 @@ let cardInfo = ({ title, subTitle, date }) => {
   return `
      <div class="card-info">
         <div class="card-edit">
-          <div data-action="edit"><img src="src/assets/icons/edit.svg" alt="edit"></div>
-          <div data-action="delete"><img src="src/assets/icons/delete.svg" alt="delete"></div>
+          <div data-action="edit"><img src="${editIcon}" alt="edit"></div>
+          <div data-action="delete"><img src="${deleteIcon}" alt="delete"></div>
         </div>
 
         <div class="card-title-box">
@@ -45,7 +50,7 @@ let cardInfo = ({ title, subTitle, date }) => {
         </div>
 
         <div class="card-date-box">
-          <div><img src="src/assets/icons/date.svg" alt="date"></div>
+          <div><img src="${dateIcon}" alt="date"></div>
           <p>${date}</p>
         </div>
       </div>
@@ -314,7 +319,7 @@ filterBtns.forEach((btn) => {
 
     const cards = document.querySelectorAll(".card-box");
     const action = btn.dataset.action;
-    
+
     animateFilteredCard(cards, (card) => {
       if (action === "all") return true;
       if (action === "upcoming") return !card.classList.contains("passed");
