@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/src/assets/fonts/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/src/assets/fonts/Manrope-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-heading: "Manrope", sans-serif;
+  --color-body: #f8f9fa;
+  --color-primary: #2d3335;
+  --color-secondary: #5a6062;
+  --color-bg-primary: #4958ac;
+  --color-bg-secondary: #ebeef0;
+  --spacing-base: clamp(1rem, 8vw, 3rem);
+  --radius-base: 48px;
+  --text-h1: clamp(2rem, 5vw, 4rem);
+  --text-h2: clamp(1.5rem, 4vw, 2rem);
+  --text-h3: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-heading);
+    background-color: var(--color-body);
+    color: var(--color-primary);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 800;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: bold;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: bold;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg-primary) 0%,
+      #3d4c9f 100%
+    );
+  }
+
+  /* Alert Message */
+  [data-msg='alert'] {
+    display: none;
+  }
+  [data-msg='alert'].active {
+    display: block;
+  }
+
+  /* Event Card Box */
+  .card-box {
+    @apply rounded-base p-base shadow-md bg-white;
+  }
+  .card-box.passed {
+    @apply contrast-75 opacity-70;
+  }
+  .card-info {
+    @apply relative;
+  }
+  .card-edit {
+    @apply flex gap-4 absolute right-0 top-0 p-2;
+  }
+  .card-edit div {
+    @apply cursor-pointer;
+  }
+  .card-title-box {
+    @apply mb-6;
+  }
+  .card-title-box h3 {
+    @apply w-[calc(100%-61px)] text-2xl font-semibold;
+  }
+  .card-title-box p {
+    @apply text-secondary mt-1;
+  }
+  .card-date-box {
+    @apply flex items-center gap-2 text-sm text-secondary mb-4 border-b-gray-200 border-b pb-4;
+  }
+  .live {
+    @apply text-xs text-bg-primary;
+  }
+  .timer-box {
+    @apply mt-2.5 flex gap-5 text-center;
+  }
+  .timer-box div div:first-child {
+    @apply text-3xl font-extrabold;
+  }
+  .timer-box div div:last-child {
+    @apply text-secondary text-xs mt-0.5;
+  }
+
+  /* Search Bar */
+  input#search {
+    @apply -left-full;
+  }
+
+  /* Card Form */
+  [data-action="card-form"].active {
+    display: block;
+  }
+
+  /* Filter Buttons */
+  #container ul li.active, #container ul li:hover {
+    @apply  bg-white rounded-base text-bg-primary font-semibold transition-colors ;
+  }
+
+  /* No Event Message */
+  .no-event-msg {
+    @apply mt-5 mx-auto text-secondary font-semibold;
+  }
+
+  /* Pop-Up */
+  .pop-up {
+    @apply w-11/12 max-w-3xl shadow-2xl text-center fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-base font-semibold p-base
+  }
+  .pop-up div {
+    @apply mt-5;
+  }
+  .pop-up div button {
+    @apply p-3 rounded-base text-white text-sm cursor-pointer;
+  }
+  .pop-up div .delete{
+    @apply  bg-red-400 mr-2 ;
+  }
+  .pop-up div .cancel {
+    @apply  bg-green-400 ;
+  }
+}
